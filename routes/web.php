@@ -193,13 +193,23 @@ Route::prefix('sqli-lab')->name('sqli-lab.')->group(function () {
 
 // Security Testing
 Route::prefix('security-testing')->name('security-testing.')->group(function () {
+    // Dashboard index
     Route::get('/', [SecurityTestController::class, 'index'])->name('index');
+
+    // XSS Testing
     Route::get('/xss', [SecurityTestController::class, 'xssTest'])->name('xss');
+
+    // CSRF Testing
     Route::get('/csrf', [SecurityTestController::class, 'csrfTest'])->name('csrf');
     Route::post('/csrf', [SecurityTestController::class, 'csrfTestPost'])->name('csrf.post');
+
+    // Security Headers Testing
     Route::get('/headers', [SecurityTestController::class, 'headersTest'])->name('headers');
-    Route::get('/audit-checklist', [SecurityTestController::class, 'auditChecklist'])->name('audit');
+
+    // Audit Checklist
+    Route::get('/audit', [SecurityTestController::class, 'auditChecklist'])->name('audit');
 });
+
 
 // ============================================================================
 // AUTH LAB & AUTHORIZATION PAGES
